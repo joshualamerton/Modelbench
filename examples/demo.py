@@ -1,5 +1,8 @@
-from core.runner import Runner
+import argparse
+from pathlib import Path
+
 from core.benchmark import Benchmark
+from core.runner import Runner
 
 
 def strategy_a(question):
@@ -21,11 +24,14 @@ def strategy_b(question):
 
 
 def main():
-    benchmark = Benchmark()
-
-    benchmark.add_case("What is the capital of France?", "Paris")
-    benchmark.add_case("What is the capital of Spain?", "Madrid")
-    benchmark.add_case("What is the capital of Germany?", "Berlin")
+    parser = argparse.ArgumentParser(description="Compare two strategies on a dataset.")
+    parser.add_argument("dataset", nargs="?", type=Path,
+                        default=Path(__file__).with_name("capitals.json"))
+    args = parser.parse_args()
+    try:
+        benchmark = Benchmark.from_file(args.dataset)
+    except (OSError, TypeError, ValueError, ImportError) as exc:
+        parser.error(str(exc))
 
     runner = Runner()
     runner.add_strategy("strategy_a", strategy_a)
