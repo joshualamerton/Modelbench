@@ -24,9 +24,9 @@ ModelBench provides a structured way to evaluate strategies over the same test s
 ## Quick Start
 
 ```bash
-git clone https://github.com/joshuamlamerton/modelbench
-cd modelbench
-python examples/demo.py
+git clone https://github.com/joshualamerton/Modelbench
+cd Modelbench
+python -m examples.demo
 ```
 
 ## Demo
@@ -37,6 +37,28 @@ The demo shows:
 - two strategies competing on the same cases
 - a scoring system
 - printed benchmark results
+
+## Datasets
+
+The demo defaults to `examples/capitals.json`. To try another dataset, pass
+a UTF-8 JSON file containing a list of cases. Each case must have string
+`question` and `expected` fields:
+
+```json
+[{"question": "What is the capital of Spain?", "expected": "Madrid"}]
+```
+
+JSON uses only the standard library. For YAML (`.yaml` or `.yml`), use the same
+list structure and install PyYAML. Quote answers such as numbers if needed
+to keep them as strings.
+
+```bash
+python -m examples.demo examples/capitals.json
+python -m pip install PyYAML
+python -m examples.demo examples/capitals.yaml
+```
+
+Use `Benchmark.from_file(path)` to load the same cases in your own runner.
 
 ## Architecture
 

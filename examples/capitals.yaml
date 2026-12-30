@@ -1,0 +1,6 @@
+- question: "What is the capital of France?"
+  expected: Paris
+- question: "What is the capital of Spain?"
+  expected: Madrid
+- question: "What is the capital of Germany?"
+  expected: Berlin
